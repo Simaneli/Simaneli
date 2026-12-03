@@ -120,6 +120,7 @@ header .brand-flags{opacity:.88}
 </style><style>
 .brand-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.brand-flags{display:flex;gap:5px;flex-wrap:wrap;font-size:15px}nav{max-width:1180px;margin:auto;padding:16px 14px 0}a{color:inherit}main{max-width:1180px;margin:auto;padding:14px}h2{font:500 34px Georgia,serif;margin:0 0 12px}#search{width:100%;padding:14px 15px;border:1px solid #e5dfd6;border-radius:13px;font:inherit;background:white}.categories{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.categories button{padding:9px 12px;border:1px solid #cfc5b8;border-radius:999px;background:#fff;cursor:pointer}.categories button.active{background:#302a24;color:white}.grid{padding:0 0 30px}.card{padding:13px;cursor:default}.card img{width:100%;height:210px}.card h3{font-size:16px}.view,.contact{display:block;width:100%;padding:13px 10px;border:0;border-radius:12px;font-weight:700;text-align:center;text-decoration:none;margin-top:10px;cursor:pointer}.view{background:#302a24;color:white}.contact{background:#eee6db;color:#3a2c20}dialog{width:95%;max-width:1100px;border:1px solid #e9e3db;border-radius:14px;padding:12px;background:#faf8f5}dialog::backdrop{background:#0009}dialog button{padding:10px;border:0;border-radius:8px;cursor:pointer}iframe{width:100%;height:75vh;border:0}footer{text-align:center;padding:24px;color:#777}@media(max-width:650px){h2{font-size:30px}.brand-flags{font-size:12px}}
 </style>
+<style>.categories button{color:#302a24;-webkit-appearance:none}.categories button.active{color:#fff}#grid:has(.empty){display:block}.empty{color:#777;padding:12px 0}</style>
 </head>
 <body>
 <header><div class="wrap"><div class="brand-line"><div class="brand">Simaneli</div><div class="brand-flags" aria-label="Китай, Армения, Грузия, Иран, ОАЭ, Россия, США, Южная Корея, Турция, Италия"><span title="Китай">🇨🇳</span><span title="Армения">🇦🇲</span><span title="Грузия">🇬🇪</span><span title="Иран">🇮🇷</span><span title="ОАЭ">🇦🇪</span><span title="Россия">🇷🇺</span><span title="США">🇺🇸</span><span title="Южная Корея">🇰🇷</span><span title="Турция">🇹🇷</span><span title="Италия">🇮🇹</span></div></div><div class="sub">Global wholesale marketplace</div></div></header>
@@ -165,7 +166,7 @@ const filtered=catalogs.filter(c=>
 (selected==="Все"||c.category===selected)&&
 c.title.toLowerCase().includes(search.value.toLowerCase()));
 if(!filtered.length){
-grid.textContent="Каталоги пока не добавлены.";
+const p=document.createElement("p");p.className="empty";p.textContent=catalogs.length?"Каталоги не найдены.":"Каталоги пока не добавлены.";grid.append(p);
 return;
 }
 filtered.forEach(c=>{
