@@ -1,0 +1,62 @@
+[
+  {
+    "title": "CHIJIE",
+    "category": "Оборудование",
+    "file": "chijie.pdf",
+    "cover": "chijie.png"
+  },
+  {
+    "title": "Dear Seed",
+    "category": "Косметика",
+    "file": "dear-seed.pdf",
+    "cover": "dear-seed.png"
+  },
+  {
+    "title": "Ledy Dental",
+    "category": "Медицина",
+    "file": "ledy-dental.pdf",
+    "cover": "ledy-dental.png"
+  },
+  {
+    "title": "Yiluton — шины",
+    "category": "Автозапчасти",
+    "file": "yiluton.pdf",
+    "cover": "yiluton.png"
+  },
+  {
+    "title": "Торговые автоматы — часть 1",
+    "category": "Оборудование",
+    "file": "vending-1.pdf",
+    "cover": "vending.png"
+  },
+  {
+    "title": "Торговые автоматы — часть 2",
+    "category": "Оборудование",
+    "file": "vending-2.pdf",
+    "cover": "vending.png"
+  },
+  {
+    "title": "SIMANELI — каталог товаров — часть 1",
+    "category": "Другие товары",
+    "file": "catalog-001-1.pdf",
+    "cover": "catalog-001.png"
+  },
+  {
+    "title": "SIMANELI — каталог товаров — часть 2",
+    "category": "Другие товары",
+    "file": "catalog-001-2.pdf",
+    "cover": "catalog-001.png"
+  },
+  {
+    "title": "SIMANELI — каталог товаров — часть 3",
+    "category": "Другие товары",
+    "file": "catalog-001-3.pdf",
+    "cover": "catalog-001.png"
+  },
+  {
+    "title": "SIMANELI — каталог товаров — часть 4",
+    "category": "Другие товары",
+    "file": "catalog-001-4.pdf",
+    "cover": "catalog-001.png"
+  }
+]
