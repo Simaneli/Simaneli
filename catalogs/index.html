@@ -6,36 +6,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIMANELI | Каталоги</title>
 <style>
+:root{--bg:#f4efe7;--card:#fff;--ink:#171717;--muted:#777;--accent:#9a6a3a;--line:#e8dfd2;}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f6f8;color:#172033;font-family:Arial,sans-serif}
-header{background:#101c30;color:white;padding:35px 20px;text-align:center}
-header h1{letter-spacing:5px;margin:0;color:#dfbd79}
-header p{color:#ddd}
-nav{padding:16px;text-align:center}
-a{color:inherit;text-decoration:none}
-main{max-width:1200px;margin:auto;padding:20px}
-input{width:100%;padding:16px;border:1px solid #ddd;border-radius:10px;font-size:16px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-button{border:0;border-radius:8px;padding:12px 16px;cursor:pointer;font-size:14px}
-.categories button{background:white;color:#172033}
-.categories button.active{background:#172033;color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #0000000b}
-.card img{width:100%;height:220px;object-fit:contain}
-.card h3{margin:18px 0}
-.view{background:#172033;color:white;width:100%;margin-top:10px}
-.contact{display:block;background:#16864c;color:white;padding:12px;text-align:center;border-radius:8px;margin-top:10px}
-dialog{width:95%;max-width:1100px;border:0;border-radius:12px;padding:12px}
-dialog::backdrop{background:#0009}
-iframe{width:100%;height:75vh;border:0}
-footer{text-align:center;padding:30px;color:#777}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#222;color:white;padding:24px 18px 20px;position:sticky;top:0;z-index:20}
+.brand{font:700 28px Georgia,serif;letter-spacing:4px} .sub{font-size:12px;opacity:.72;margin-top:5px}
+.wrap{max-width:1100px;margin:auto} .hero{padding:26px 14px 8px}
+.hero h1{font:700 34px Georgia,serif;margin:0 0 8px} .hero p{margin:0;color:#6e665e}
+.search{width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px 15px;font-size:15px;background:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:12px 14px 100px}
+.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 7px 25px rgba(0,0,0,.08);cursor:pointer}
+.card img{width:100%;height:300px;object-fit:cover;background:#eee}
+.card-body{padding:13px} .sku{font-size:10px;color:var(--accent);font-weight:700}
+.name{font-weight:800;margin:7px 0 6px;line-height:1.25}
+.meta{font-size:12px;color:var(--muted);line-height:1.5}
+.price{font-weight:900;font-size:20px;margin-top:10px}
+.btn{border:0;border-radius:12px;background:#1e1e1e;color:#fff;padding:13px 14px;font-weight:800;cursor:pointer}
+.btn.alt{background:#eee6db;color:#3a2c20} .btn.full{width:100%}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;z-index:30;display:flex;justify-content:space-around;padding:10px}
+.bottom button{background:none;border:0;font-size:13px;font-weight:700} .badge{background:var(--accent);color:#fff;border-radius:20px;padding:2px 7px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;padding:18px;overflow:auto}
+.sheet{max-width:680px;margin:20px auto;background:var(--bg);border-radius:22px;overflow:hidden;min-height:200px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:18px;background:#fff;border-bottom:1px solid var(--line)}
+.close{border:0;background:#eee;border-radius:50%;width:38px;height:38px;font-size:18px}
+.detail-img{width:100%;max-height:430px;object-fit:cover;background:#ddd} .section{padding:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.chip{padding:9px 12px;border:1px solid #cfc5b8;border-radius:999px;background:#fff;cursor:pointer}
+.chip.active{background:#1f1f1f;color:#fff;border-color:#1f1f1f}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.cart-item{background:#fff;border-radius:14px;padding:12px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:10px}
+.small{font-size:12px;color:#777} .qty{display:flex;gap:7px;align-items:center}
+.qty button{width:30px;height:30px;border:0;border-radius:8px}
+.total{font-size:24px;font-weight:900;margin:18px 0}
+.form input,.form select,.form textarea{width:100%;padding:13px;border:1px solid #d8d0c4;border-radius:12px;margin:6px 0;background:#fff;font-size:15px}
+.form textarea{min-height:88px;resize:vertical} .success{background:#e8f4ea;padding:16px;border-radius:14px;margin-top:12px;display:none}
+.order-card{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+@media(max-width:650px){
+  .grid{gap:9px;padding:9px 9px 90px}
+  .card img{height:210px}
+  .card-body{padding:10px}
+  .name{font-size:14px}
+  .price{font-size:17px}
+  .hero h1{font-size:30px}
+}
+
+#productModal .sheet-head {
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+ 
+#productModal .sheet-head b {
+  font-size: 18px !important;
+  line-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+ 
+#productModal .sheet-head .close {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.subcategory-filters{width:100%;display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;padding-top:8px;border-top:1px solid #e8e3d9}
+.category-filter.subcategory{font-size:13px;padding:8px 11px;background:#fff}
+</style>
+<style id="simaneli-final-design-v1">
+:root{--bg:#f8f5ef;--card:#fff;--ink:#202020;--accent:#997344;--line:#e9e3db}
+body{background:#f8f5ef!important;color:#242424;-webkit-font-smoothing:antialiased}
+header{background:#fff!important;color:#201c18!important;border-bottom:1px solid #e9e3dc!important;box-shadow:0 2px 12px rgba(24,18,13,.04)!important;padding:14px 16px!important}
+header .wrap{max-width:1180px}
+header .brand{font-family:Georgia,'Times New Roman',serif!important;font-weight:500!important;letter-spacing:2px!important;font-size:clamp(25px,4vw,35px)!important}
+header .sub{text-transform:uppercase;letter-spacing:2.1px!important;color:#8f8172!important;font-size:9px!important;opacity:1!important}
+header .brand-flags{opacity:.88}
+.hero.wrap{max-width:1180px!important;padding:20px 14px 8px!important}
+.simaneli-editorial{overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;position:relative;background:#e9e1d5;border-radius:19px;min-height:275px;margin-bottom:27px;box-shadow:0 11px 36px rgba(83,63,42,.08)}
+.simaneli-editorial-content{position:relative;z-index:2;padding:clamp(26px,5vw,52px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.simaneli-overline{letter-spacing:3px;font-size:10px;font-weight:750;color:#947654}
+.simaneli-editorial-heading{font:normal clamp(34px,5vw,66px)/1.05 Georgia,'Times New Roman',serif;color:#29231d;margin:14px 0}
+.simaneli-editorial-sub{line-height:1.6!important;font-size:14px!important;max-width:450px;color:#6e6358!important}
+.simaneli-explore{margin-top:19px;padding:13px 20px;background:#29241e;color:#fff!important;border-radius:5px;font-size:12px;font-weight:700;text-decoration:none!important;letter-spacing:.5px;display:inline-flex;gap:25px}
+.simaneli-editorial-art{position:relative;isolation:isolate;background:radial-gradient(circle at 48% 46%,#e2d2bb 0%,#cbb59b 55%,#b49b7d 100%);overflow:hidden}
+.simaneli-art-ring{position:absolute;width:270px;height:270px;border:1px solid #ffffff90;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 35px #ffffff18,0 0 0 75px #ffffff16}
+.simaneli-art-letter{font:normal clamp(180px,24vw,300px)/1 Georgia,serif;position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);color:#f5eee6;text-shadow:9px 12px 25px #68544055}
+.simaneli-art-tag{position:absolute;bottom:20px;right:22px;letter-spacing:2px;color:#fff;font-size:9px;font-weight:700}
+.hero>h1{font-size:clamp(25px,4vw,34px)!important;letter-spacing:-.5px!important;color:#24201e}
+.hero>.search{border:1px solid #e5dfd6!important;box-shadow:0 2px 14px #251b1308!important;border-radius:13px!important;background:#fff!important}
+.grid.wrap{max-width:1180px!important}
+.card{border-radius:14px!important;box-shadow:0 5px 21px rgba(44,35,23,.065)!important;border:1px solid #ede7dd!important;transition:transform .15s ease,box-shadow .15s ease}
+.card:active{transform:scale(.99)}
+.card img{object-fit:contain!important;background:#f4f0eb!important;padding:5px}
+.card-body{background:#fff}
+.card .name{font-weight:650!important}
+.card .price{color:#29221b}
+.btn:not(.alt){background:#302a24!important;color:#fff!important}
+.bottom{background:#ffffffed!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -3px 20px #00000008!important;padding-bottom:max(10px,env(safe-area-inset-bottom))!important}
+.sheet{background:#faf8f5!important}
+.detail-img{object-fit:contain!important;background:#f5f1eb!important}
+#productModal .sheet-head{background:#fff!important}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.card img{height:265px!important}}
+@media(max-width:650px){header{padding:12px 13px!important}.simaneli-editorial{grid-template-columns:1fr .47fr;min-height:235px;margin-bottom:23px}.simaneli-editorial-content{padding:24px 15px}.simaneli-overline{font-size:8px;letter-spacing:1.4px}.simaneli-editorial-heading{font-size:clamp(30px,8vw,45px)}.simaneli-editorial-sub{font-size:11px!important;line-height:1.5!important}.simaneli-explore{margin-top:12px;padding:11px 12px;font-size:10px;gap:10px}.simaneli-art-ring{width:130px;height:130px}.simaneli-art-letter{font-size:150px}.simaneli-art-tag{font-size:7px;letter-spacing:.5px;right:7px}.grid .card img{height:210px!important}}
+@media(max-width:360px){.simaneli-editorial{grid-template-columns:1fr .3fr}.simaneli-editorial-heading{font-size:29px}.simaneli-art-letter{font-size:115px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style><style>
+.brand-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.brand-flags{display:flex;gap:5px;flex-wrap:wrap;font-size:15px}nav{max-width:1180px;margin:auto;padding:16px 14px 0}a{color:inherit}main{max-width:1180px;margin:auto;padding:14px}h2{font:500 34px Georgia,serif;margin:0 0 12px}#search{width:100%;padding:14px 15px;border:1px solid #e5dfd6;border-radius:13px;font:inherit;background:white}.categories{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.categories button{padding:9px 12px;border:1px solid #cfc5b8;border-radius:999px;background:#fff;cursor:pointer}.categories button.active{background:#302a24;color:white}.grid{padding:0 0 30px}.card{padding:13px;cursor:default}.card img{width:100%;height:210px}.card h3{font-size:16px}.view,.contact{display:block;width:100%;padding:13px 10px;border:0;border-radius:12px;font-weight:700;text-align:center;text-decoration:none;margin-top:10px;cursor:pointer}.view{background:#302a24;color:white}.contact{background:#eee6db;color:#3a2c20}dialog{width:95%;max-width:1100px;border:1px solid #e9e3db;border-radius:14px;padding:12px;background:#faf8f5}dialog::backdrop{background:#0009}dialog button{padding:10px;border:0;border-radius:8px;cursor:pointer}iframe{width:100%;height:75vh;border:0}footer{text-align:center;padding:24px;color:#777}@media(max-width:650px){h2{font-size:30px}.brand-flags{font-size:12px}}
 </style>
 </head>
 <body>
-<header>
-<h1>SIMANELI</h1>
-<p>GLOBAL WHOLESALE & SOURCING</p>
-</header>
+<header><div class="wrap"><div class="brand-line"><div class="brand">Simaneli</div><div class="brand-flags" aria-label="Китай, Армения, Грузия, Иран, ОАЭ, Россия, США, Южная Корея, Турция, Италия"><span title="Китай">🇨🇳</span><span title="Армения">🇦🇲</span><span title="Грузия">🇬🇪</span><span title="Иран">🇮🇷</span><span title="ОАЭ">🇦🇪</span><span title="Россия">🇷🇺</span><span title="США">🇺🇸</span><span title="Южная Корея">🇰🇷</span><span title="Турция">🇹🇷</span><span title="Италия">🇮🇹</span></div></div><div class="sub">Global wholesale marketplace</div></div></header>
 <nav><a href="/">← Главная страница</a></nav>
 <main>
 <h2>Каталоги товаров</h2>
@@ -106,8 +193,8 @@ viewer.showModal();
 card.append(b);
 const a=document.createElement("a");
 a.className="contact";
-a.href=c.whatsapp||"/";
-a.textContent=c.whatsapp?"WhatsApp":"Связаться с нами";
+a.href=c.whatsapp||("https://wa.me/8617520055552?text="+encodeURIComponent("Здравствуйте! Интересует каталог: "+c.title));
+a.textContent="WhatsApp";
 card.append(a);
 grid.append(card);
 });
